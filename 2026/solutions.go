@@ -53,11 +53,8 @@ func main() {
 
 	// Count
 	for line, err := lr.Next(); err; line, err = lr.Next() {
-		//fmt.Println(line)
 		counts[line]++
 	}
-
-	//fmt.Println("Counts:", counts)
 
 	// Convert to Lists
 	list := make([]numCount, 0, len(counts))
@@ -70,15 +67,33 @@ func main() {
 		return cmp.Compare(b.count, a.count)
 	})
 
+	//fmt.Println("Counts:", list)
+
 	// Multiply top 3
 	var ans int = 1
 	for i := range 3 {
 		v, err := strconv.Atoi(list[i].num)
 		if err != nil {
 			fmt.Println(err)
+			v = 1
 		}
 		ans = ans * v
 	}
 
+	fmt.Println("Top 3 Numbers Part 1:")
+	fmt.Println(ans)
+
+	// Multiply bottom 3
+	ans = 1
+	for i := range 3 {
+		v, err := strconv.Atoi(list[len(list)-i-1].num)
+		if err != nil {
+			fmt.Println(err)
+			v = 1
+		}
+		ans = ans * v
+	}
+
+	fmt.Println("Bottom 3 Numbers Part 2:")
 	fmt.Println(ans)
 }
