@@ -30,9 +30,9 @@ func day2() {
 	content := string(data)
 
 	d := calcDistance(content)
-	fmt.Printf("Distance travelled is: %d", d)
+	fmt.Printf("Distance travelled is: %d\n", d)
 
-	fmt.Printf("Maximum distance possible: %d", maximizeDist(content))
+	fmt.Printf("Maximum distance possible: %d\n", maximizeDist(content))
 }
 
 // PART 1

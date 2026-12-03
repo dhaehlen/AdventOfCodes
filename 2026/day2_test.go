@@ -6,23 +6,21 @@ import (
 )
 
 func TestDay2P1(t *testing.T) {
-	t1 := "roygbv"
-	t2 := "vbgyor"
-	t3 := "vvvvvv"
-
-	d := calcDistance(t1)
-	if d != 11 {
-		t.Errorf("Test 1 Expected 11, calculated: %d", d)
+	tests := []struct {
+		tc  string
+		ans int
+	}{
+		{"roygbv", 11},
+		{"vbgyor", 30},
+		{"vvvvvv", 35},
 	}
 
-	d = calcDistance(t2)
-	if d != 30 {
-		t.Errorf("Test 2 Expected 30, calculated: %d", d)
-	}
-
-	d = calcDistance(t3)
-	if d != 35 {
-		t.Errorf("Test 3 Expected 35, calculated: %d", d)
+	for _, tc := range tests {
+		t.Run(fmt.Sprintf("Case %s", tc.tc), func(t *testing.T) {
+			if d := calcDistance(tc.tc); d != tc.ans {
+				t.Errorf("Expected %d got %d", tc.ans, d)
+			}
+		})
 	}
 }
 
