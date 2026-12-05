@@ -84,7 +84,7 @@ func sqrCounterV2(data string, d int) int {
 			}
 			p1 := trees[i]
 			p2 := trees[j]
-			dd := NewOffset(p1, p2)
+			dd := NewVectorFromPoints(p1, p2)
 			if evaluateCase(p2, dd, 1) {
 				sqrs++
 			}
@@ -102,30 +102,33 @@ func NewPoint(x int, y int) point {
 	return point{x: x, y: y}
 }
 
-type offset struct {
+type vector struct {
 	dx int
 	dy int
 }
 
-func NewOffset(p1 point, p2 point) offset {
-	return offset{dx: p2.x - p1.x, dy: p2.y - p1.y}
+func NewVectorFromPoints(p1 point, p2 point) vector {
+	return vector{dx: p2.x - p1.x, dy: p2.y - p1.y}
 }
 
-//TODO: Refactor rotation as func on offset
-
-var points = make(map[point]struct{})
-
-func evaluateCase(cp point, dd offset, c int) bool {
-	result := false
-	if c == 3 {
-		return true
-	}
+func rotateVector90cw(v vector) vector {
 	//calculate new point
 	//add rotation: 90 degree CW rotation matrix
 	// [0  1]
 	// [-1 0]
-	dd.dx = dd.dx*0 + dd.dy*-1
-	dd.dy = dd.dx*1 + dd.dy*0
+	x := v.dx*0 + v.dy*-1
+	y := v.dx*1 + v.dy*0
+	return vector{dx: x, dy: y}
+}
+
+var points = make(map[point]struct{})
+
+func evaluateCase(cp point, dd vector, c int) bool {
+	result := false
+	if c == 3 {
+		return true
+	}
+	dd = rotateVector90cw(dd)
 	p := NewPoint(cp.x+dd.dx, cp.y+dd.dy)
 	if _, ok := points[p]; ok {
 		c++

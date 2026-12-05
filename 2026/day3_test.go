@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"testing"
 )
 
@@ -74,6 +75,28 @@ func TestFlatten(t *testing.T) {
 			}
 			if d != tc.d {
 				t.Errorf("Expected %d got %d", tc.d, d)
+			}
+		})
+	}
+}
+
+func TestRotateVector90cw(t *testing.T) {
+	tests := []struct {
+		vb vector
+		va vector
+	}{
+		{vector{0, 1}, vector{-1, 0}},
+		{vector{-1, 0}, vector{0, -1}},
+		{vector{0, -1}, vector{1, 0}},
+		{vector{3, 7}, vector{-7, 3}},
+		{vector{-7, 3}, vector{-3, -7}},
+		{vector{-3, -7}, vector{7, -3}},
+	}
+
+	for _, tc := range tests {
+		t.Run(fmt.Sprintf("v %d, %d", tc.vb.dx, tc.vb.dy), func(t *testing.T) {
+			if vr := rotateVector90cw(tc.vb); vr != tc.va {
+				t.Errorf("%d, %d expected, got %d, %d", tc.va.dx, tc.va.dy, vr.dx, vr.dy)
 			}
 		})
 	}
