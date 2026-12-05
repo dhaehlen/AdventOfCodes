@@ -68,6 +68,13 @@ func sqrCounter(data string, d int) int {
 }
 
 func sqrCounterV2(data string, d int) int {
+	//Naive solution quadruple counts the squares
+	//one for each corner. Basic algorithm: find the
+	//coordinates of every tree. Calculate the distance
+	//between a pair of trees, rotate the dx and dy by
+	//90 and see if a tree exist with the new coords.
+	//If one does repeat once more and check. If a tree
+	//is there, a square has been found.
 	sqrs := 0
 	for i, r := range data {
 		if r == '#' {
@@ -90,7 +97,7 @@ func sqrCounterV2(data string, d int) int {
 			}
 		}
 	}
-	return sqrs / 8
+	return sqrs / 4
 }
 
 type point struct {
